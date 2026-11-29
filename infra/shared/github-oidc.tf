@@ -24,7 +24,8 @@ resource "aws_iam_role" "github_actions" {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
           }
           StringLike = {
-            "token.actions.githubusercontent.com:sub" = "repo:MustafaW00/YOLOv8-MLOps-Project:*"
+            # Repo uses immutable OIDC subject (owner_id + repo_id)
+            "token.actions.githubusercontent.com:sub" = "repo:MustafaW00@110539405/YOLOv8-MLOps-Project@1434592384:*"
           }
         }
       },
