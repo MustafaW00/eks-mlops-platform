@@ -54,10 +54,15 @@ resource "aws_iam_policy" "github" {
         Effect = "Allow"
         Action = [
           "ecr:BatchCheckLayerAvailability",
-          "ecr:InitiateLayerUpload",
-          "ecr:UploadLayerPart",
+          "ecr:BatchGetImage",
           "ecr:CompleteLayerUpload",
-          "ecr:PutImage"
+          "ecr:DescribeImages",
+          "ecr:DescribeRepositories",
+          "ecr:GetDownloadUrlForLayer",
+          "ecr:InitiateLayerUpload",
+          "ecr:ListImages",
+          "ecr:PutImage",
+          "ecr:UploadLayerPart"
         ]
         Resource = module.ecr.repository_arns
       }
