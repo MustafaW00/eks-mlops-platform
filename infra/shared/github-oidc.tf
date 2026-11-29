@@ -11,14 +11,20 @@ resource "aws_iam_role" "github_actions" {
     Version = "2012-10-17"
     Statement = [
       {
-        Action = "sts:AssumeRoleWithWebIdentity"
+        Action = [
+          "sts:AssumeRoleWithWebIdentity",
+          "sts:TagSession"
+        ]
         Effect = "Allow"
         Principal = {
-        Federated = aws_iam_openid_connect_provider.github.arn }
+          Federated = aws_iam_openid_connect_provider.github.arn
+        }
         Condition = {
           StringEquals = {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-            "token.actions.githubusercontent.com:sub" = "repo:MustafaW00/YOLOv8-MLOps-Project:ref:refs/heads/main"
+          }
+          StringLike = {
+            "token.actions.githubusercontent.com:sub" = "repo:MustafaW00/YOLOv8-MLOps-Project:*"
           }
         }
       },
