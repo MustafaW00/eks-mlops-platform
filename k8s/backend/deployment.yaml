@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: yolov8n-backend
-          image: 463570309058.dkr.ecr.eu-west-1.amazonaws.com/yolov8n-backend:a4a6319fc767e5f18d86b2d4d271ff25f2abbebe
+          image: 463570309058.dkr.ecr.eu-west-1.amazonaws.com/yolov8n-backend:52f0e4e357894e4f2867584eff7bceaf71bca6ed
           ports:
             - containerPort: 5000
           resources:
