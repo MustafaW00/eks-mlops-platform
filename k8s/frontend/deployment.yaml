@@ -14,6 +14,6 @@ spec:
     spec:
       containers:
         - name: yolov8n-frontend
-          image: 463570309058.dkr.ecr.eu-west-1.amazonaws.com/yolov8n-frontend:ccd237c97232c951afa70cf74a5e09a4a35026ca
+          image: 463570309058.dkr.ecr.eu-west-1.amazonaws.com/yolov8n-frontend:6f72c7b6a6d20f5d21ee273fbe12b578a5b07268
           ports:
             - containerPort: 8080
