@@ -42,6 +42,9 @@ resource "helm_release" "cert_manager" {
         "eks.amazonaws.com/role-arn" = module.cert_manager_irsa.role_arn
       }
     }
+    # Check DNS-01 records with public resolvers, not the VPC resolver's cached delegation
+    dns01RecursiveNameservers     = "1.1.1.1:53,8.8.8.8:53"
+    dns01RecursiveNameserversOnly = true
   })]
 
   set = [{
