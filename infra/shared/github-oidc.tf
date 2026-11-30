@@ -22,10 +22,8 @@ resource "aws_iam_role" "github_actions" {
         Condition = {
           StringEquals = {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          }
-          StringLike = {
-            # Repo uses immutable OIDC subject (owner_id + repo_id)
-            "token.actions.githubusercontent.com:sub" = "repo:MustafaW00@110539405/YOLOv8-MLOps-Project@1434592384:*"
+            # Repo uses immutable OIDC subject (owner_id + repo_id), main branch only
+            "token.actions.githubusercontent.com:sub" = "repo:MustafaW00@110539405/YOLOv8-MLOps-Project@1434592384:ref:refs/heads/main"
           }
         }
       },
