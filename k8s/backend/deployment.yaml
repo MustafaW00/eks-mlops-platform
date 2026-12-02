@@ -25,10 +25,10 @@ spec:
           resources:
             requests:
               cpu: 250m
-              memory: 480Mi
+              memory: 780Mi
             limits:
               cpu: 1
-              memory: 480Mi
+              memory: 780Mi
           readinessProbe:
             httpGet:
               path: /health
