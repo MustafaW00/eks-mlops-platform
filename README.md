@@ -8,38 +8,7 @@ An end-to-end MLOps project: a YOLOv8 object-detection app running on **Amazon E
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    Dev[Developer] -->|git push| GH[GitHub repo]
-
-    subgraph CI[GitHub Actions]
-        OIDC[OIDC login to AWS<br/>no stored keys] --> Build[Build images]
-        Build --> Scan[Trivy scan<br/>fail on CRITICAL]
-        Scan --> Push[Push to ECR]
-        Push --> Tag[Commit new image tag<br/>to k8s/]
-    end
-
-    GH --> CI
-    Push --> ECR[(Amazon ECR)]
-    Tag --> GH
-
-    subgraph EKS[Amazon EKS cluster]
-        Argo[ArgoCD] -->|sync k8s/| Apps
-        Traefik[Traefik ingress] --> FE[Frontend<br/>nginx]
-        Traefik --> BE[Backend<br/>Flask + YOLOv8]
-        CM[cert-manager] -.TLS cert.-> Traefik
-        EDNS[ExternalDNS]
-        Prom[Prometheus + Grafana] -.scrape.-> Apps
-        Apps[Deployments / Services / Ingress]
-    end
-
-    GH -->|polls| Argo
-    ECR -->|pull images| EKS
-    User[User] -->|HTTPS| NLB[AWS NLB] --> Traefik
-    EDNS -->|A record| R53[Route 53]
-    CM -->|DNS-01 challenge| R53
-    CM <-->|ACME| LE[Let's Encrypt]
-```
+![Architecture](docs/architecture.png)
 
 ### Request flow
 1. The browser resolves `ml.mustafawarsame.com` through **Route 53**, which returns the NLB's address.
