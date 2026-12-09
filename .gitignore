@@ -1,7 +1,11 @@
 .terraform/
-*.tfstate 
+*.tfstate
 *.tfstate.*
-venv/
- __pycache__/
- .DS_Store
 terraform.tfstate
+*.tfvars
+.env
+venv/
+__pycache__/
+.DS_Store
+.idea/
+.vscode/
