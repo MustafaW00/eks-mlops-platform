@@ -81,3 +81,13 @@ resource "helm_release" "argo_cd" {
   namespace        = "argocd"
   create_namespace = true
 }
+
+resource "helm_release" "prometheus" {
+  name             = "prometheus"
+  repository       = "oci://ghcr.io/prometheus-community/charts"
+  chart            = "kube-prometheus-stack"
+  version          = "94.4.0"
+  namespace        = "prometheus"
+  create_namespace = true
+}
+
